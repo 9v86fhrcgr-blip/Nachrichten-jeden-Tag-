@@ -2,7 +2,8 @@ name: Taegliche Nachrichten
 
 on:
   schedule:
-    - cron: "30 5 * * *"
+  - cron: "0 5 * * *"
+  - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
