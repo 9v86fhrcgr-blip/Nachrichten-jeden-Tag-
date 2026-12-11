@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Nachrichten holen und Seite bauen        
-      env:
+        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python update.py
       - name: Aenderungen speichern
