@@ -13,41 +13,56 @@
 <meta property="og:url" content="https://9v86fhrcgr-blip.github.io/Nachrichten-jeden-Tag-/">
 <title>Top 10 – Die wichtigsten Nachrichten des Tages</title>
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--tx:#1b1b1f;--mu:#6a6a72;--ac:#b3261e;--eco:#0b6b4f;--bd:#e4e2da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c20;--tx:#ececf0;--mu:#9b9ba5;--ac:#ff6b60;--eco:#4cc9a0;--bd:#2c2c33;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121214;--card:#1c1c20;--tx:#ececf0;--mu:#9b9ba5;--ac:#ff6b60;--eco:#4cc9a0;--bd:#2c2c33;color-scheme:dark}
+:root{--bg:#f4f5fb;--card:#fff;--tx:#14142b;--mu:#62627a;--bd:#e3e4f1;--sh:0 6px 22px rgba(40,40,100,.10);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e1a;--card:#1a1a2e;--tx:#f0f0fa;--mu:#a3a3bd;--bd:#2a2a44;--sh:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0e1a;--card:#1a1a2e;--tx:#f0f0fa;--mu:#a3a3bd;--bd:#2a2a44;--sh:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Georgia,"Times New Roman",serif}
-.w{max-width:720px;margin:0 auto;padding:20px 16px 40px}
-h1{font:800 28px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 4px;letter-spacing:-.5px}
-.date{color:var(--mu);font:14px system-ui,sans-serif;margin-bottom:16px}
-.n{display:flex;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:10px}
-.k{font:800 22px system-ui,sans-serif;color:var(--mu);min-width:28px}
-.tag{font:700 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:var(--ac)}
-.n.eco .tag{color:var(--eco)}
-.n h2{font:700 17px/1.3 system-ui,sans-serif;margin:2px 0 6px}
-.n p{margin:0 0 6px;font-size:15px}
-.src{font:12px system-ui,sans-serif;color:var(--mu)}
-.src a{color:var(--mu)}
-footer{margin-top:20px;font:12px/1.5 system-ui,sans-serif;color:var(--mu)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hd{background:linear-gradient(135deg,#5b2bff 0%,#ff3d8b 55%,#ff9a3d 100%);color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) 16px 56px}
+.w{max-width:960px;margin:0 auto}
+.hd h1{margin:0 0 6px;font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:850;letter-spacing:-1px}
+.date{opacity:.92;font-size:15px}
+main{max-width:960px;margin:-34px auto 0;padding:0 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:700px){.grid{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1}}
+.c{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px 18px 16px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.c::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--g)}
+.c.pol{--g:linear-gradient(90deg,#5b2bff,#ff3d8b);--a:#6a3dff}
+.c.eco{--g:linear-gradient(90deg,#00b894,#00cec9);--a:#00957a}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--g);color:#fff;font-weight:800;font-size:18px}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--a)}
+.c h2{margin:0 0 8px;font-size:19px;line-height:1.25;font-weight:750}
+.c p{margin:0 0 14px;color:var(--mu);font-size:15px}
+.btn{margin-top:auto;align-self:flex-start;background:var(--g);color:#fff;text-decoration:none;font-weight:650;font-size:14px;padding:9px 16px;border-radius:999px}
+.src{margin-top:10px;font-size:12px;color:var(--mu)}
+.hero{padding:26px 22px 20px;background:var(--card)}
+.hero h2{font-size:clamp(23px,4.4vw,32px);line-height:1.15;letter-spacing:-.4px}
+.hero p{font-size:17px}
+.hero .num{width:48px;height:48px;font-size:24px;border-radius:15px}
+footer{margin-top:22px;font-size:12px;line-height:1.5;color:var(--mu)}
 </style>
 </head>
 <body>
-<div class="w">
+<header class="hd"><div class="w">
 <h1>Top 10 des Tages</h1>
 <div class="date">Freitag, 11. Dezember 2026 · Politik &amp; Wirtschaft</div>
-<div class="n pol"><div class="k">1</div><div><div class="tag">Politik &amp; Welt</div><h2>Neue Regierung Eisenkot: Israel zwischen &quot;Heilung&quot; und Kampfansage</h2><p>Der Machtwechsel in Israel ist historisch - und beginnt mit Tumulten im Parlament. Premier Eisenkot verspricht einen politischen Neuanfang, während Netanjahu sich mit der Oppositionsrolle nicht abfinden will. Von…</p><div class="src">Quelle: tagesschau.de · <a href="https://www.tagesschau.de/ausland/asien/israel-premierminister-eisenkot-100.html" rel="noopener">Weiterlesen</a></div></div></div>
-<div class="n pol"><div class="k">2</div><div><div class="tag">Politik &amp; Welt</div><h2>Israel: Eisenkot löst Netanjahu als Regierungschef ab</h2><p>Gadi Eisenkot hat die Vertrauensabstimmung im israelischen Parlament mit 58 zu 50 Stimmen gewonnen. Der frühere Generalstabschef löst damit Benjamin Netanjahu als Premierminister ab.</p><div class="src">Quelle: tagesschau.de · <a href="https://www.tagesschau.de/ausland/asien/eisenkot-wird-premier-in-israel-100.html" rel="noopener">Weiterlesen</a></div></div></div>
-<div class="n pol"><div class="k">3</div><div><div class="tag">Politik &amp; Welt</div><h2>tagesschau 20:00 Uhr</h2><p>Bundesländer schließen auf Ministerpräsidentenkonferenz Zusammenarbeit mit AfD-Regierung in Sachsen-Anhalt aus, Finanzminister Kurth aus Sachsen-Anhalt verhängt Haushaltsperre, Bundestag beschließt EEG–Reform, Knesset…</p><div class="src">Quelle: tagesschau.de · <a href="https://www.tagesschau.de/tagesschau_20_uhr/video-1699240.html" rel="noopener">Weiterlesen</a></div></div></div>
-<div class="n pol"><div class="k">4</div><div><div class="tag">Politik &amp; Welt</div><h2>Markus Reher, RBB, zur ersten Ministerpräsidentenkonferenz mit der AfD</h2><p>Markus Reher, RBB, zur ersten Ministerpräsidentenkonferenz mit der AfD</p><div class="src">Quelle: tagesschau.de · <a href="https://www.tagesschau.de/video/video-1698958.html" rel="noopener">Weiterlesen</a></div></div></div>
-<div class="n pol"><div class="k">5</div><div><div class="tag">Politik &amp; Welt</div><h2>ARD-Reporterin Jennifer Johnston zum Social-Media-Verbot für Kinder und Jugendliche in Australien</h2><p>ARD-Reporterin Jennifer Johnston zum Social-Media-Verbot für Kinder und Jugendliche in Australien</p><div class="src">Quelle: tagesschau.de · <a href="https://www.tagesschau.de/video/video-1698814.html" rel="noopener">Weiterlesen</a></div></div></div>
-<div class="n pol"><div class="k">6</div><div><div class="tag">Politik &amp; Welt</div><h2>Gadi Eisenkot ist neuer Premierminister von Israel und löst Netanjahu ab</h2><p>Gadi Eisenkot ist neuer Premierminister von Israel und löst Netanjahu ab</p><div class="src">Quelle: tagesschau.de · <a href="https://www.tagesschau.de/tagesthemen/video-1699294.html" rel="noopener">Weiterlesen</a></div></div></div>
-<div class="n eco"><div class="k">7</div><div><div class="tag">Wirtschaft</div><h2>Produzieren unter Beschuss: Wirtschaft in der Ukraine</h2><p>Luftangriffe, Ausfall von Zulieferern, zerstörte Transportwege: Unternehmen in der Ukraine mussten sich mit ganz neuen Strategien an die Produktion unter Beschuss einstellen. Dazu zählt auch engere Kooperation…</p><div class="src">Quelle: tagesschau.de · <a href="https://www.tagesschau.de/wirtschaft/weltwirtschaft/ukraine-unternehmen-aufrechterhaltung-produktion-100.html" rel="noopener">Weiterlesen</a></div></div></div>
-<div class="n eco"><div class="k">8</div><div><div class="tag">Wirtschaft</div><h2>Pflegereform im Bundestag: Wer künftig mehr zahlen soll</h2><p>Der Bundestag stimmt heute über das Pflegeneuordnungsgesetz ab. Es soll ab 2027 die Beiträge der Pflegeversicherung stabilisieren und das erwartete Milliardendefizit ausgleichen. Was bedeutet das für Betroffene?</p><div class="src">Quelle: tagesschau.de · <a href="https://www.tagesschau.de/inland/innenpolitik/was-sich-bei-der-pflege-aendert-bundestag-100.html" rel="noopener">Weiterlesen</a></div></div></div>
-<div class="n eco"><div class="k">9</div><div><div class="tag">Wirtschaft</div><h2>Bundestag beschließt neue Regeln für Wind- und Solarstrom</h2><p>Nach monatelangen Verhandlungen innerhalb der Koalition hat der Bundestag nun kurz vor Jahresende noch die EEG-Reform und das Netzpaket verabschiedet. Wirtschaftsministerin Reiche musste dabei einige Zugeständnisse…</p><div class="src">Quelle: tagesschau.de · <a href="https://www.tagesschau.de/wirtschaft/energie/bundestag-beschliesst-reform-oekostromfoerderung-100.html" rel="noopener">Weiterlesen</a></div></div></div>
-<div class="n eco"><div class="k">10</div><div><div class="tag">Wirtschaft</div><h2>Anklage fordert 13 Jahre für Ex-Manager Braun im Wirecard-Prozess</h2><p>Im Wirecard-Prozess fordert die Staatsanwaltschaft eine Haftstrafe von 13 Jahren für den früheren Vorstandschef Braun. Die beiden Mitangeklagten sollen ebenfalls für mehrere Jahre hinter Gitter.</p><div class="src">Quelle: tagesschau.de · <a href="https://www.tagesschau.de/wirtschaft/unternehmen/wirecard-braun-112.html" rel="noopener">Weiterlesen</a></div></div></div>
-<footer>Automatisch aktualisiert am Freitag, 11. Dezember 2026. Schlagzeilen und Kurztexte stammen aus den RSS-Feeds von tagesschau.de und gehören den jeweiligen Rechteinhabern. Über „Weiterlesen“ gelangst du zum Originalartikel.</footer>
+</div></header>
+<main>
+<div class="grid">
+<article class="c pol hero"><div class="top"><span class="num">1</span><span class="tag">Politik &amp; Welt</span></div><h2>CDU-Bundesvorstand spricht sich für Parteiausschluss Mohrings aus</h2><p>Der CDU-Bundesvorstand hat den Parteiausschluss des früheren Thüringer CDU-Landeschefs Mohring beschlossen. Mohring ist seit dieser Woche Mitglied der AfD-Minderheitsregierung in Sachsen-Anhalt. Nun befasst sich ein…</p><a class="btn" href="https://www.tagesschau.de/inland/innenpolitik/mohring-cdu-parteiausschluss-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
+<article class="c pol"><div class="top"><span class="num">2</span><span class="tag">Politik &amp; Welt</span></div><h2>Livestream: Die Nachrichten auf tagesschau24</h2><p>Aktuelle Meldungen, vertiefende Analysen und Interviews: Verfolgen Sie das Programm des ARD-Nachrichtenkanals tagesschau24 hier.</p><a class="btn" href="https://www.tagesschau.de/multimedia/livestreams/livestream-ts24-104.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
+<article class="c pol"><div class="top"><span class="num">3</span><span class="tag">Politik &amp; Welt</span></div><h2>Was sich mit der Pflegereform ändert</h2><p>Was sich mit der Pflegereform ändert</p><a class="btn" href="https://www.tagesschau.de/video/video-1699390.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
+<article class="c pol"><div class="top"><span class="num">4</span><span class="tag">Politik &amp; Welt</span></div><h2>Pia Steckelbach, ARD Tel Aviv, zu Regierungswechsel in Israel</h2><p>Pia Steckelbach, ARD Tel Aviv, zu Regierungswechsel in Israel</p><a class="btn" href="https://www.tagesschau.de/tagesthemen/video-1699296.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
+<article class="c pol"><div class="top"><span class="num">5</span><span class="tag">Politik &amp; Welt</span></div><h2>&quot;Hitzige Debatte&quot;, Ilanit Spinner, ARD Berlin, zur Abstimmung über Pflegegesetz im Bundestag</h2><p>&quot;Hitzige Debatte&quot;, Ilanit Spinner, ARD Berlin, zur Abstimmung über Pflegegesetz im Bundestag</p><a class="btn" href="https://www.tagesschau.de/video/video-1699416.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
+<article class="c pol"><div class="top"><span class="num">6</span><span class="tag">Politik &amp; Welt</span></div><h2>Gadi Eisenkot ist neuer Premierminister von Israel und löst Netanjahu ab</h2><p>Gadi Eisenkot ist neuer Premierminister von Israel und löst Netanjahu ab</p><a class="btn" href="https://www.tagesschau.de/tagesthemen/video-1699294.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
+<article class="c eco"><div class="top"><span class="num">7</span><span class="tag">Wirtschaft</span></div><h2>China 25 Jahre nach WTO-Beitritt weiter schwieriger Handelspartner</h2><p>Vor 25 Jahren trat China der Welthandelsorganisation bei. Doch ausländische Unternehmen werden nach wie vor benachteiligt - und auch im internationalen Handel kämpft Peking mit harten Bandagen. Von Eva Lamby-Schmitt.</p><a class="btn" href="https://www.tagesschau.de/wirtschaft/weltwirtschaft/china-25-jahre-welthandelsorganisation-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
+<article class="c eco"><div class="top"><span class="num">8</span><span class="tag">Wirtschaft</span></div><h2>Trump will Zollpause mit China verlängern - weitere Gespräche geplant</h2><p>Im Zollstreit zwischen den USA und China gilt derzeit noch eine Pause, doch die Frist dafür endet im Januar. US-Präsident Trump hat nun eine Verlängerung in Aussicht gestellt. Beim G20-Gipfel will er mit Präsident Xi…</p><a class="btn" href="https://www.tagesschau.de/wirtschaft/weltwirtschaft/usa-china-zollstreit-pause-trump-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
+<article class="c eco"><div class="top"><span class="num">9</span><span class="tag">Wirtschaft</span></div><h2>Produzieren unter Beschuss: Wirtschaft in der Ukraine</h2><p>Luftangriffe, Ausfall von Zulieferern, zerstörte Logistik: Unternehmen in der Ukraine mussten sich angesichts der Kriegsbedingungen neu aufstellen. Dazu zählt auch eine engere Kooperation miteinander. Von Florian…</p><a class="btn" href="https://www.tagesschau.de/wirtschaft/weltwirtschaft/ukraine-unternehmen-aufrechterhaltung-produktion-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
+<article class="c eco"><div class="top"><span class="num">10</span><span class="tag">Wirtschaft</span></div><h2>Pflegereform im Bundestag: Wer künftig mehr zahlen soll</h2><p>Der Bundestag stimmt heute über ein Spargesetz für die Pflegeversicherung ab. Einige finanzielle Härten milderten Union und SPD noch ab. Für Gutverdienende und Menschen ohne Kinder wird es hingegen teurer. Was genau…</p><a class="btn" href="https://www.tagesschau.de/inland/innenpolitik/was-sich-bei-der-pflege-aendert-bundestag-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
 </div>
+<footer>Automatisch aktualisiert am Freitag, 11. Dezember 2026. Schlagzeilen und Kurztexte stammen aus den RSS-Feeds von tagesschau.de und gehören den jeweiligen Rechteinhabern. Über „Weiterlesen“ gelangst du zum Originalartikel.</footer>
+</main>
 </body>
 </html>
