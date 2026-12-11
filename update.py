@@ -29,33 +29,48 @@ TEMPLATE = """<!DOCTYPE html>
 <meta property="og:url" content="%%BASE%%">
 <title>Top 10 – Die wichtigsten Nachrichten des Tages</title>
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--tx:#1b1b1f;--mu:#6a6a72;--ac:#b3261e;--eco:#0b6b4f;--bd:#e4e2da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c20;--tx:#ececf0;--mu:#9b9ba5;--ac:#ff6b60;--eco:#4cc9a0;--bd:#2c2c33;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121214;--card:#1c1c20;--tx:#ececf0;--mu:#9b9ba5;--ac:#ff6b60;--eco:#4cc9a0;--bd:#2c2c33;color-scheme:dark}
+:root{--bg:#f4f5fb;--card:#fff;--tx:#14142b;--mu:#62627a;--bd:#e3e4f1;--sh:0 6px 22px rgba(40,40,100,.10);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e1a;--card:#1a1a2e;--tx:#f0f0fa;--mu:#a3a3bd;--bd:#2a2a44;--sh:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0e1a;--card:#1a1a2e;--tx:#f0f0fa;--mu:#a3a3bd;--bd:#2a2a44;--sh:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Georgia,"Times New Roman",serif}
-.w{max-width:720px;margin:0 auto;padding:20px 16px 40px}
-h1{font:800 28px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 4px;letter-spacing:-.5px}
-.date{color:var(--mu);font:14px system-ui,sans-serif;margin-bottom:16px}
-.n{display:flex;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:10px}
-.k{font:800 22px system-ui,sans-serif;color:var(--mu);min-width:28px}
-.tag{font:700 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:var(--ac)}
-.n.eco .tag{color:var(--eco)}
-.n h2{font:700 17px/1.3 system-ui,sans-serif;margin:2px 0 6px}
-.n p{margin:0 0 6px;font-size:15px}
-.src{font:12px system-ui,sans-serif;color:var(--mu)}
-.src a{color:var(--mu)}
-footer{margin-top:20px;font:12px/1.5 system-ui,sans-serif;color:var(--mu)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hd{background:linear-gradient(135deg,#5b2bff 0%,#ff3d8b 55%,#ff9a3d 100%);color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) 16px 56px}
+.w{max-width:960px;margin:0 auto}
+.hd h1{margin:0 0 6px;font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:850;letter-spacing:-1px}
+.date{opacity:.92;font-size:15px}
+main{max-width:960px;margin:-34px auto 0;padding:0 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:700px){.grid{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1}}
+.c{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px 18px 16px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.c::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--g)}
+.c.pol{--g:linear-gradient(90deg,#5b2bff,#ff3d8b);--a:#6a3dff}
+.c.eco{--g:linear-gradient(90deg,#00b894,#00cec9);--a:#00957a}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--g);color:#fff;font-weight:800;font-size:18px}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--a)}
+.c h2{margin:0 0 8px;font-size:19px;line-height:1.25;font-weight:750}
+.c p{margin:0 0 14px;color:var(--mu);font-size:15px}
+.btn{margin-top:auto;align-self:flex-start;background:var(--g);color:#fff;text-decoration:none;font-weight:650;font-size:14px;padding:9px 16px;border-radius:999px}
+.src{margin-top:10px;font-size:12px;color:var(--mu)}
+.hero{padding:26px 22px 20px;background:var(--card)}
+.hero h2{font-size:clamp(23px,4.4vw,32px);line-height:1.15;letter-spacing:-.4px}
+.hero p{font-size:17px}
+.hero .num{width:48px;height:48px;font-size:24px;border-radius:15px}
+footer{margin-top:22px;font-size:12px;line-height:1.5;color:var(--mu)}
 </style>
 </head>
 <body>
-<div class="w">
+<header class="hd"><div class="w">
 <h1>Top 10 des Tages</h1>
 <div class="date">%%DATE%% · Politik &amp; Wirtschaft</div>
+</div></header>
+<main>
+<div class="grid">
 %%ITEMS%%
-<footer>Automatisch aktualisiert am %%DATE%%. Schlagzeilen und Kurztexte stammen aus den RSS-Feeds von tagesschau.de und gehören den jeweiligen Rechteinhabern. Über „Weiterlesen“ gelangst du zum Originalartikel.</footer>
 </div>
+<footer>Automatisch aktualisiert am %%DATE%%. Schlagzeilen und Kurztexte stammen aus den RSS-Feeds von tagesschau.de und gehören den jeweiligen Rechteinhabern. Über „Weiterlesen“ gelangst du zum Originalartikel.</footer>
+</main>
 </body>
 </html>
 """
@@ -106,11 +121,13 @@ def render(items, date_str):
     for i, (cat, x) in enumerate(items, 1):
         label = "Wirtschaft" if cat == "eco" else "Politik &amp; Welt"
         desc = "<p>%s</p>" % html.escape(x["desc"]) if x["desc"] else ""
+        hero = " hero" if i == 1 else ""
         parts.append(
-            '<div class="n %s"><div class="k">%d</div><div><div class="tag">%s</div>'
-            '<h2>%s</h2>%s<div class="src">Quelle: tagesschau.de · '
-            '<a href="%s" rel="noopener">Weiterlesen</a></div></div></div>'
-            % (cat, i, label, html.escape(x["title"]), desc, html.escape(x["link"], quote=True))
+            '<article class="c %s%s"><div class="top"><span class="num">%d</span>'
+            '<span class="tag">%s</span></div><h2>%s</h2>%s'
+            '<a class="btn" href="%s" rel="noopener">Weiterlesen →</a>'
+            '<div class="src">Quelle: tagesschau.de</div></article>'
+            % (cat, hero, i, label, html.escape(x["title"]), desc, html.escape(x["link"], quote=True))
         )
     page = TEMPLATE.replace("%%BASE%%", BASE).replace("%%DATE%%", date_str)
     return page.replace("%%ITEMS%%", "\n".join(parts))
