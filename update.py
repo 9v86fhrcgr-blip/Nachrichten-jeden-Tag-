@@ -80,7 +80,12 @@ footer{margin-top:22px;font-size:12px;line-height:1.5;color:var(--mu)}
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (news-top10)"})
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
+                      "(KHTML, like Gecko) Version/17.0 Safari/605.1.15",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "de-DE,de;q=0.9",
+    })
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read()
 
@@ -145,13 +150,21 @@ def add_summaries(items):
     for cat, x in items:
         try:
             text = article_text(x["link"])
-            if len(text) >= 300:
-                summary = re.sub(r"\s+", " ", call_gemini(PROMPT % (x["title"], text), key)).strip()
-                if 40 < len(summary) < 900:
-                    x["desc"] = summary
-                    x["ai"] = True
         except Exception as e:
-            print("Zusammenfassung fehlgeschlagen:", x["link"], e)
+            print("Artikelseite nicht lesbar (Kurztext bleibt):", x["link"], e)
+            continue
+        if len(text) < 300:
+            print("Artikeltext zu kurz (Kurztext bleibt):", x["link"])
+            continue
+        try:
+            summary = re.sub(r"\s+", " ", call_gemini(PROMPT % (x["title"], text), key)).strip()
+            if 40 < len(summary) < 900:
+                x["desc"] = summary
+                x["ai"] = True
+            else:
+                print("Antwort der KI unbrauchbar (Kurztext bleibt):", x["link"])
+        except Exception as e:
+            print("KI-Anfrage fehlgeschlagen:", x["link"], e)
         time.sleep(7)
 
 
