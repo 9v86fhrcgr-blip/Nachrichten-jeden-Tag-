@@ -5,9 +5,10 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 BASE = "https://9v86fhrcgr-blip.github.io/Nachrichten-jeden-Tag-/"
@@ -44,9 +45,9 @@ TEMPLATE = """<!DOCTYPE html>
 <meta property="og:url" content="%%BASE%%">
 <title>Nachrichten des Tages – Politik und Wirtschaft</title>
 <style>
-:root{--bg:#f3f8f4;--card:#fff;--tx:#12261b;--mu:#5b7566;--bd:#dce9e0;--chip:#e3eee6;--hv:#ebf4ed;box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1410;--card:#111d17;--tx:#e4f1e8;--mu:#8ca898;--bd:#1d3026;--chip:#16261e;--hv:#14231b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b1410;--card:#111d17;--tx:#e4f1e8;--mu:#8ca898;--bd:#1d3026;--chip:#16261e;--hv:#14231b;color-scheme:dark}
+:root{--bg:#f3f8f4;--card:#fff;--tx:#12261b;--mu:#5b7566;--bd:#dce9e0;--chip:#e3eee6;--hv:#ebf4ed;--up:#1a7a52;--dn:#7a8f82;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1410;--card:#111d17;--tx:#e4f1e8;--mu:#8ca898;--bd:#1d3026;--chip:#16261e;--hv:#14231b;--up:#5fd29a;--dn:#9bb0a3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1410;--card:#111d17;--tx:#e4f1e8;--mu:#8ca898;--bd:#1d3026;--chip:#16261e;--hv:#14231b;--up:#5fd29a;--dn:#9bb0a3;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
@@ -93,6 +94,15 @@ main{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 .src{font-size:12.5px;color:var(--mu)}
 .empty{padding:30px;text-align:center;color:var(--mu)}
 footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--bd);font-size:12.5px;line-height:1.6;color:var(--mu)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:18px 0 6px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px}
+.tl{font-size:11.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}
+.tv{margin-top:4px;font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tc{margin-top:2px;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.tc.up{color:var(--up)}
+.tc.dn{color:var(--dn)}
+.ts{margin-top:2px;font-size:11.5px;color:var(--mu)}
+.tcap{font-size:11.5px;color:var(--mu);margin:2px 0 4px}
 @media (prefers-reduced-motion:reduce){.more,.chev,.c{transition:none}}
 </style>
 </head>
@@ -103,6 +113,7 @@ footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--bd);font-size
 <p class="sub">Die wichtigsten Meldungen aus %%NSRC%% Quellen, kompakt und täglich neu.</p>
 </div></header>
 <main>
+%%TILES%%
 <div class="bar">
 <div class="tabs">
 <button class="on" data-f="all">Alle</button>
@@ -321,7 +332,78 @@ def add_summaries(items):
         time.sleep(7)
 
 
-def render(items, date_str):
+MARKETS = [
+    ("DAX", "y", "^GDAXI", 0, ""),
+    ("S&P 500", "y", "^GSPC", 0, ""),
+    ("EUR/USD", "y", "EURUSD=X", 4, ""),
+    ("Gold", "y", "GC=F", 0, " $"),
+    ("Brent-Öl", "y", "BZ=F", 2, " $"),
+    ("Bitcoin", "cg", "bitcoin", 0, " €"),
+]
+
+
+def num(n, dec, suffix=""):
+    t = "{:,.{d}f}".format(n, d=dec)
+    t = t.replace(",", "§").replace(".", ",").replace("§", ".")
+    return t + suffix
+
+
+def yahoo_quote(symbol):
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=1d"
+           % urllib.parse.quote(symbol))
+    res = json.loads(fetch(url))["chart"]["result"][0]
+    q = res["indicators"]["quote"][0]
+    off = res["meta"].get("gmtoffset", 0)
+    rows = [(t, o, c) for t, o, c in zip(res["timestamp"], q["open"], q["close"]) if c is not None]
+    if len(rows) < 2:
+        raise ValueError("zu wenig Daten")
+    t1, o1, c1 = rows[-1]
+    day = datetime.fromtimestamp(t1 + off, tz=timezone.utc).date()
+    return {"price": c1, "prev": rows[-2][2], "open": o1, "day": day}
+
+
+def coingecko_quote(coin):
+    url = ("https://api.coingecko.com/api/v3/simple/price?ids=%s&vs_currencies=eur"
+           "&include_24hr_change=true" % coin)
+    d = json.loads(fetch(url))[coin]
+    price = d["eur"]
+    return {"price": price, "prev": price / (1 + d["eur_24h_change"] / 100.0), "open": None, "day": None}
+
+
+def tile_html(label, q, dec, suffix, today):
+    ch = (q["price"] / q["prev"] - 1) * 100
+    cls, arrow = ("up", "▲") if ch >= 0 else ("dn", "▼")
+    if q["day"] is None:
+        sub = "letzte 24 Std."
+    elif q["day"] == today and q["open"]:
+        sub = "Eröffnung " + num(q["open"], dec, suffix)
+    elif q["day"] == today:
+        sub = "heute"
+    else:
+        sub = "Schluss %02d.%02d." % (q["day"].day, q["day"].month)
+    return ('<div class="tile"><div class="tl">%s</div><div class="tv">%s</div>'
+            '<div class="tc %s">%s %s %%</div><div class="ts">%s</div></div>'
+            % (html.escape(label), num(q["price"], dec, suffix), cls, arrow,
+               num(abs(ch), 2), html.escape(sub)))
+
+
+def market_tiles(now):
+    tiles = []
+    for label, kind, sym, dec, suffix in MARKETS:
+        try:
+            q = yahoo_quote(sym) if kind == "y" else coingecko_quote(sym)
+            tiles.append(tile_html(label, q, dec, suffix, now.date()))
+        except Exception as e:
+            print("Kachel nicht verfügbar (%s): %s" % (label, e))
+    print("Märkte: %d von %d Kacheln" % (len(tiles), len(MARKETS)))
+    if not tiles:
+        return ""
+    return ('<div class="tiles" role="list" aria-label="Märkte im Überblick">%s</div>'
+            '<div class="tcap">Kurse zeitverzögert · Stand %s Uhr · Quellen: Yahoo Finance, CoinGecko</div>'
+            % ("".join(tiles), now.strftime("%H:%M")))
+
+
+def render(items, date_str, tiles_html=""):
     parts = []
     names = []
     for x in items:
@@ -342,21 +424,38 @@ def render(items, date_str):
     tabs = "\n".join('<button data-f="%s">%s</button>' % (k, html.escape(n)) for k, n in names)
     page = TEMPLATE.replace("%%BASE%%", BASE).replace("%%DATE%%", date_str)
     page = page.replace("%%NSRC%%", str(len(names))).replace("%%TABS%%", tabs)
+    page = page.replace("%%TILES%%", tiles_html)
     return page.replace("%%ITEMS%%", "\n".join(parts))
 
 
 def main():
     now = datetime.now(ZoneInfo("Europe/Berlin"))
     date_str = "%s, %d. %s %d" % (TAGE[now.weekday()], now.day, MONATE[now.month - 1], now.year)
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and now.hour != 7:
-        print("Nicht 7 Uhr in Deutschland, Lauf wird übersprungen.")
-        return
-    items = interleave(collect())
-    if len(items) < 5:
-        print("Zu wenige Meldungen, Seite bleibt unverändert.")
-        sys.exit(1)
-    add_summaries(items)
-    open("index.html", "w", encoding="utf-8").write(render(items, date_str))
+    mode = "markets" if os.environ.get("MODE") == "markets" else "news"
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        if now.hour == 7:
+            mode = "news"
+        elif now.hour == 9:
+            mode = "markets"
+        else:
+            print("Weder 7 noch 9 Uhr in Deutschland, Lauf wird übersprungen.")
+            return
+    items = None
+    if mode == "markets":
+        try:
+            items = json.load(open("news.json", encoding="utf-8"))
+        except Exception as e:
+            print("news.json fehlt, es werden die Nachrichten neu geholt:", e)
+            mode = "news"
+    if mode == "news":
+        items = interleave(collect())
+        if len(items) < 5:
+            print("Zu wenige Meldungen, Seite bleibt unverändert.")
+            sys.exit(1)
+        add_summaries(items)
+        json.dump(items, open("news.json", "w", encoding="utf-8"), ensure_ascii=False)
+    tiles = market_tiles(now)
+    open("index.html", "w", encoding="utf-8").write(render(items, date_str, tiles))
     open("sitemap.xml", "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -364,7 +463,7 @@ def main():
         "    <changefreq>daily</changefreq>\n  </url>\n</urlset>\n"
         % (BASE, now.strftime("%Y-%m-%d"))
     )
-    print("Fertig:", len(items), "Meldungen")
+    print("Fertig (%s):" % mode, len(items), "Meldungen")
 
 
 if __name__ == "__main__":
