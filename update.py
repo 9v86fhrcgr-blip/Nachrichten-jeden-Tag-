@@ -44,62 +44,63 @@ TEMPLATE = """<!DOCTYPE html>
 <meta property="og:url" content="%%BASE%%">
 <title>Nachrichten des Tages – Politik und Wirtschaft</title>
 <style>
-
-:root{--bg:#f4f5fb;--card:#fff;--tx:#14142b;--mu:#62627a;--bd:#e3e4f1;--sh:0 6px 22px rgba(40,40,100,.10);box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e1a;--card:#1a1a2e;--tx:#f0f0fa;--mu:#a3a3bd;--bd:#2a2a44;--sh:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e0e1a;--card:#1a1a2e;--tx:#f0f0fa;--mu:#a3a3bd;--bd:#2a2a44;--sh:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}
+:root{--bg:#f3f8f4;--card:#fff;--tx:#12261b;--mu:#5b7566;--bd:#dce9e0;--chip:#e3eee6;--hv:#ebf4ed;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1410;--card:#111d17;--tx:#e4f1e8;--mu:#8ca898;--bd:#1d3026;--chip:#16261e;--hv:#14231b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1410;--card:#111d17;--tx:#e4f1e8;--mu:#8ca898;--bd:#1d3026;--chip:#16261e;--hv:#14231b;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.hd{background:linear-gradient(135deg,#5b2bff 0%,#ff3d8b 55%,#ff9a3d 100%);color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) 16px 56px}
-.w{max-width:960px;margin:0 auto}
-.hd h1{margin:0 0 6px;font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:850;letter-spacing:-1px}
-.date{opacity:.92;font-size:15px}
-main{max-width:960px;margin:-34px auto 0;padding:0 16px calc(40px + env(safe-area-inset-bottom,0px))}
-.grid{display:grid;grid-template-columns:1fr;gap:14px}
-@media (min-width:700px){.grid{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1}}
-.c{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px 18px 16px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
-.c::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--g)}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.num{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--g);color:#fff;font-weight:800;font-size:18px}
-.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--a)}
-.c h2{margin:0 0 8px;font-size:19px;line-height:1.25;font-weight:750}
-.c p{margin:0 0 14px;color:var(--mu);font-size:15px}
-.btn{margin-top:auto;align-self:flex-start;background:var(--g);color:#fff;text-decoration:none;font-weight:650;font-size:14px;padding:9px 16px;border-radius:999px}
-.src{margin-top:10px;font-size:12px;color:var(--mu)}
-.hero{padding:26px 22px 20px;background:var(--card)}
-.hero h2{font-size:clamp(23px,4.4vw,32px);line-height:1.15;letter-spacing:-.4px}
-.hero p{font-size:17px}
-.hero .num{width:48px;height:48px;font-size:24px;border-radius:15px}
-footer{margin-top:22px;font-size:12px;line-height:1.5;color:var(--mu)}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.tabs{display:flex;gap:8px}
-.bar button{border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;font-weight:650;padding:9px 15px;border-radius:999px;cursor:pointer;box-shadow:var(--sh)}
-.bar button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
-.bar input{flex:1 1 170px;min-width:0;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:15px;padding:10px 16px;border-radius:999px;box-shadow:var(--sh)}
-.c{cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.w,main{max-width:760px;margin:0 auto;padding-left:20px;padding-right:20px}
+.hd{background:linear-gradient(135deg,#0d3b2b 0%,#1b6b4a 60%,#2f9a6a 100%);color:#fff;padding-top:calc(44px + env(safe-area-inset-top,0px));padding-bottom:34px}
+.date{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.72);font-weight:600;margin-bottom:10px}
+h1{margin:0 0 8px;font-size:clamp(32px,6.5vw,46px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.sub{margin:0;color:rgba(255,255,255,.84);font-size:16px}
+main{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.tabs{flex:1 0 100%;display:flex;gap:2px;padding:3px;background:var(--chip);border-radius:12px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.bar button{border:0;background:transparent;color:var(--mu);font:inherit;font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:#1f7a55;color:#fff}
+.bar input{flex:1 1 160px;min-width:0;border:0;background:var(--chip);color:var(--tx);font:inherit;font-size:14.5px;padding:10px 14px;border-radius:12px;outline:none}
+.bar input:focus{box-shadow:0 0 0 2px rgba(47,154,106,.45)}
+#all{padding:8px 4px;font-size:13px}
+#all:hover{color:var(--tx)}
+.grid{display:block}
+.c{--a:#7a7f8c;padding:18px 6px 16px;border-top:1px solid var(--bd);cursor:pointer;transition:background .15s}
+.c:hover{background:var(--hv)}
+.c:focus-visible{outline:2px solid var(--bd);outline-offset:-2px}
 .c.hide{display:none}
-.chev{margin-left:auto;color:var(--mu);transition:transform .2s}
+.c.open{background:var(--hv);box-shadow:inset 3px 0 0 var(--a)}
+.c.s-ts{--a:#14694a}
+.c.s-sz{--a:#2f9e6b}
+.c.s-welt{--a:#5cbf8a}
+.c.s-faz{--a:#3f6b57}
+.c.s-zeit{--a:#9ad0a8}
+.c.s-hb{--a:#0f8a6b}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--a)}
+.chev{margin-left:auto;color:var(--mu);font-size:14px;transition:transform .25s}
 .c.open .chev{transform:rotate(180deg)}
-.c .tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c h2{margin:0;font-size:clamp(18px,3.2vw,21px);line-height:1.3;font-weight:650;letter-spacing:-.01em}
+.c .tx{margin:8px 0 0;color:var(--mu);font-size:15.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .c.open .tx{display:block;-webkit-line-clamp:unset;overflow:visible}
-.more{display:none}
-.c.open .more{display:flex;flex-direction:column;align-items:flex-start}
-.empty{padding:22px;text-align:center;color:var(--mu)}
-
-.c.s-ts{--g:linear-gradient(90deg,#1e63ff,#5b2bff);--a:#3b6dff}
-.c.s-sz{--g:linear-gradient(90deg,#ff3d5a,#ff8a3d);--a:#e0344f}
-.c.s-welt{--g:linear-gradient(90deg,#00a3ff,#00d1b2);--a:#0088cc}
-.c.s-faz{--g:linear-gradient(90deg,#444b66,#8a93b8);--a:#5a6388}
-.c.s-zeit{--g:linear-gradient(90deg,#a259ff,#ff5fa8);--a:#a049e8}
-.c.s-hb{--g:linear-gradient(90deg,#00b894,#00cec9);--a:#00957a}
-.tabs{flex-wrap:wrap}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.c.open .more{grid-template-rows:1fr}
+.mi{overflow:hidden;min-height:0}
+.mi-in{padding-top:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{color:var(--tx);text-decoration:none;font-weight:650;font-size:14.5px;border-bottom:1.5px solid var(--a)}
+.src{font-size:12.5px;color:var(--mu)}
+.empty{padding:30px;text-align:center;color:var(--mu)}
+footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--bd);font-size:12.5px;line-height:1.6;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){.more,.chev,.c{transition:none}}
 </style>
 </head>
 <body>
 <header class="hd"><div class="w">
+<div class="date">%%DATE%%</div>
 <h1>Nachrichten des Tages</h1>
-<div class="date">%%DATE%% · %%NSRC%% Quellen</div>
+<p class="sub">Die wichtigsten Meldungen aus %%NSRC%% Quellen, kompakt und täglich neu.</p>
 </div></header>
 <main>
 <div class="bar">
@@ -158,6 +159,10 @@ cards.forEach(function(c){
   c.addEventListener("keydown",function(e){
     if((e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();c.classList.toggle("open");sync();}
   });
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus();}
+  if(e.key==="Escape"&&document.activeElement===q){q.value="";q.blur();apply();}
 });
 sync();
 })();
@@ -325,11 +330,12 @@ def render(items, date_str):
     for x in items:
         desc = '<p class="tx">%s</p>' % html.escape(x["desc"]) if x["desc"] else ""
         parts.append(
-            '<article class="c s-%s" data-cat="%s"><div class="top"><span class="num">%d</span>'
-            '<span class="tag">%s</span><span class="chev" aria-hidden="true">▾</span></div>'
-            '<h2>%s</h2>%s<div class="more"><a class="btn" href="%s" rel="noopener">Weiterlesen →</a>'
-            '<div class="src">Quelle: %s%s</div></div></article>'
-            % (x["key"], x["key"], x["rank"], html.escape(x["name"]), html.escape(x["title"]), desc,
+            '<article class="c s-%s" data-cat="%s"><div class="top"><span class="tag"><i class="dot"></i>%s</span>'
+            '<span class="chev" aria-hidden="true">▾</span></div>'
+            '<h2>%s</h2>%s<div class="more"><div class="mi"><div class="mi-in">'
+            '<a class="btn" href="%s" rel="noopener">Weiterlesen →</a>'
+            '<span class="src">Quelle: %s%s</span></div></div></div></article>'
+            % (x["key"], x["key"], html.escape(x["name"]), html.escape(x["title"]), desc,
                html.escape(x["link"], quote=True), html.escape(x["name"]),
                " · KI-Zusammenfassung" if x.get("ai") else "")
         )
