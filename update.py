@@ -1,4 +1,6 @@
+import csv
 import html
+import http.cookiejar
 import json
 import os
 import re
@@ -8,7 +10,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 BASE = "https://9v86fhrcgr-blip.github.io/Nachrichten-jeden-Tag-/"
@@ -190,6 +192,10 @@ PROMPT = (
 )
 
 
+_OPENER = urllib.request.build_opener(
+    urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
@@ -197,7 +203,7 @@ def fetch(url):
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "de-DE,de;q=0.9",
     })
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with _OPENER.open(req, timeout=30) as r:
         return r.read()
 
 
@@ -279,21 +285,70 @@ def article_text(url):
     return " ".join(out)[:6000]
 
 
-def call_gemini(prompt, key):
-    model = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
-    url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 800},
-    }).encode("utf-8")
-    req = urllib.request.Request(
-        url, data=body,
-        headers={"Content-Type": "application/json", "x-goog-api-key": key},
-    )
+API_ROOT = "https://generativelanguage.googleapis.com/v1beta/"
+_MODELS = None
+_WORKING = None
+
+
+def api_json(url, key, body=None):
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    headers = {"x-goog-api-key": key}
+    if data is not None:
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=60) as r:
-        data = json.load(r)
-    parts = data["candidates"][0]["content"]["parts"]
-    return "".join(p.get("text", "") for p in parts).strip()
+        return json.load(r)
+
+
+def model_candidates(key):
+    global _MODELS
+    env = (os.environ.get("GEMINI_MODEL") or "").strip()
+    if env:
+        return [env]
+    if _MODELS is None:
+        found = []
+        try:
+            for m in api_json(API_ROOT + "models?pageSize=200", key).get("models", []):
+                name = m.get("name", "").split("/")[-1]
+                if "generateContent" not in m.get("supportedGenerationMethods", []):
+                    continue
+                if "flash" not in name:
+                    continue
+                if any(b in name for b in ("image", "tts", "live", "audio", "embedding",
+                                           "robotics", "computer", "thinking", "exp")):
+                    continue
+                nums = re.findall(r"\d+(?:\.\d+)?", name)
+                found.append(("preview" not in name, float(nums[0]) if nums else 0.0,
+                              "lite" not in name, name))
+        except Exception as e:
+            print("Modellliste nicht abrufbar:", e)
+        found.sort(reverse=True)
+        _MODELS = [f[3] for f in found] or ["gemini-2.5-flash"]
+        print("KI-Modelle in Versuchsreihenfolge:", ", ".join(_MODELS[:5]))
+    return _MODELS[:5]
+
+
+def call_gemini(prompt, key):
+    global _WORKING
+    names = [_WORKING] if _WORKING else model_candidates(key)
+    last = None
+    for name in names:
+        body = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.2, "maxOutputTokens": 800},
+        }
+        try:
+            data = api_json(API_ROOT + "models/%s:generateContent" % name, key, body)
+            parts = data["candidates"][0]["content"]["parts"]
+            _WORKING = name
+            return "".join(p.get("text", "") for p in parts).strip()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in (400, 403, 404):
+                print("Modell %s nicht nutzbar (HTTP %d), nächstes wird versucht." % (name, e.code))
+                continue
+            raise
+    raise last
 
 
 def add_summaries(items):
@@ -302,9 +357,13 @@ def add_summaries(items):
         print("Kein API-Schlüssel gefunden, es werden die Kurztexte verwendet.")
         return
     calls = 0
+    fails = 0
     for x in items:
         if calls >= MAX_AI:
             print("Limit von %d KI-Anfragen erreicht, Rest bleibt beim Kurztext." % MAX_AI)
+            break
+        if fails >= 3:
+            print("Drei KI-Fehler in Folge, Rest bleibt beim Kurztext.")
             break
         try:
             text = article_text(x["link"])
@@ -320,24 +379,27 @@ def add_summaries(items):
             if 40 < len(summary) < 900:
                 x["desc"] = summary
                 x["ai"] = True
+                fails = 0
             else:
                 print("Antwort der KI unbrauchbar (Kurztext bleibt):", x["link"])
         except urllib.error.HTTPError as e:
             print("KI-Anfrage fehlgeschlagen:", x["link"], e)
+            fails += 1
             if e.code == 429:
                 print("Tageslimit der KI erreicht, Rest bleibt beim Kurztext.")
                 break
         except Exception as e:
             print("KI-Anfrage fehlgeschlagen:", x["link"], e)
+            fails += 1
         time.sleep(7)
 
 
 MARKETS = [
-    ("DAX", "y", "^GDAXI", 0, ""),
-    ("S&P 500", "y", "^GSPC", 0, ""),
-    ("EUR/USD", "y", "EURUSD=X", 4, ""),
-    ("Gold", "y", "GC=F", 0, " $"),
-    ("Brent-Öl", "y", "BZ=F", 2, " $"),
+    ("DAX", "s", "^dax", 0, ""),
+    ("S&P 500", "s", "^spx", 0, ""),
+    ("EUR/USD", "fx", "USD", 4, ""),
+    ("Gold", "cg", "pax-gold", 0, " $"),
+    ("Brent-Öl", "s", "cb.f", 2, " $"),
     ("Bitcoin", "cg", "bitcoin", 0, " €"),
 ]
 
@@ -348,58 +410,93 @@ def num(n, dec, suffix=""):
     return t + suffix
 
 
-def yahoo_quote(symbol):
-    url = ("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=1d"
-           % urllib.parse.quote(symbol))
-    res = json.loads(fetch(url))["chart"]["result"][0]
-    q = res["indicators"]["quote"][0]
-    off = res["meta"].get("gmtoffset", 0)
-    rows = [(t, o, c) for t, o, c in zip(res["timestamp"], q["open"], q["close"]) if c is not None]
+def stooq_quote(sym, hist):
+    url = "https://stooq.com/q/l/?s=%s&f=sd2t2ohlc&h&e=csv" % urllib.parse.quote(sym)
+    rows = list(csv.reader(fetch(url).decode("utf-8", "ignore").strip().splitlines()))
     if len(rows) < 2:
+        raise ValueError("keine Daten")
+    r = dict(zip(rows[0], rows[1]))
+    close = float(r["Close"])
+    day = date.fromisoformat(r["Date"])
+    past = hist.setdefault(sym, {})
+    older = [d for d in past if d < day.isoformat()]
+    prev = past[max(older)] if older else None
+    past[day.isoformat()] = close
+    try:
+        opn = float(r["Open"])
+    except (KeyError, ValueError):
+        opn = None
+    return {"price": close, "prev": prev, "open": opn, "day": day}
+
+
+def fx_quote(cur, today):
+    start = (today - timedelta(days=10)).isoformat()
+    url = "https://api.frankfurter.dev/v1/%s..?base=EUR&symbols=%s" % (start, cur)
+    rates = json.loads(fetch(url))["rates"]
+    days = sorted(rates)
+    if len(days) < 2:
         raise ValueError("zu wenig Daten")
-    t1, o1, c1 = rows[-1]
-    day = datetime.fromtimestamp(t1 + off, tz=timezone.utc).date()
-    return {"price": c1, "prev": rows[-2][2], "open": o1, "day": day}
+    d = date.fromisoformat(days[-1])
+    return {"price": rates[days[-1]][cur], "prev": rates[days[-2]][cur], "open": None, "day": d,
+            "sub": "EZB-Kurs %02d.%02d." % (d.day, d.month)}
 
 
-def coingecko_quote(coin):
-    url = ("https://api.coingecko.com/api/v3/simple/price?ids=%s&vs_currencies=eur"
-           "&include_24hr_change=true" % coin)
+def coingecko_quote(coin, cur):
+    url = ("https://api.coingecko.com/api/v3/simple/price?ids=%s&vs_currencies=%s"
+           "&include_24hr_change=true" % (coin, cur))
     d = json.loads(fetch(url))[coin]
-    price = d["eur"]
-    return {"price": price, "prev": price / (1 + d["eur_24h_change"] / 100.0), "open": None, "day": None}
+    price = d[cur]
+    sub = "letzte 24 Std." + (" · PAXG-Token" if coin == "pax-gold" else "")
+    return {"price": price, "prev": price / (1 + d[cur + "_24h_change"] / 100.0),
+            "open": None, "day": None, "sub": sub}
 
 
 def tile_html(label, q, dec, suffix, today):
-    ch = (q["price"] / q["prev"] - 1) * 100
-    cls, arrow = ("up", "▲") if ch >= 0 else ("dn", "▼")
-    if q["day"] is None:
-        sub = "letzte 24 Std."
+    if q.get("prev"):
+        ch = (q["price"] / q["prev"] - 1) * 100
+        cls, arrow = ("up", "▲") if ch >= 0 else ("dn", "▼")
+        change = '<div class="tc %s">%s %s %%</div>' % (cls, arrow, num(abs(ch), 2))
+    else:
+        change = '<div class="tc dn">Änderung ab morgen</div>'
+    if q.get("sub"):
+        sub = q["sub"]
     elif q["day"] == today and q["open"]:
         sub = "Eröffnung " + num(q["open"], dec, suffix)
     elif q["day"] == today:
         sub = "heute"
     else:
         sub = "Schluss %02d.%02d." % (q["day"].day, q["day"].month)
-    return ('<div class="tile"><div class="tl">%s</div><div class="tv">%s</div>'
-            '<div class="tc %s">%s %s %%</div><div class="ts">%s</div></div>'
-            % (html.escape(label), num(q["price"], dec, suffix), cls, arrow,
-               num(abs(ch), 2), html.escape(sub)))
+    return ('<div class="tile"><div class="tl">%s</div><div class="tv">%s</div>%s<div class="ts">%s</div></div>'
+            % (html.escape(label), num(q["price"], dec, suffix), change, html.escape(sub)))
 
 
 def market_tiles(now):
+    try:
+        hist = json.load(open("markets.json", encoding="utf-8"))
+    except Exception:
+        hist = {}
     tiles = []
     for label, kind, sym, dec, suffix in MARKETS:
         try:
-            q = yahoo_quote(sym) if kind == "y" else coingecko_quote(sym)
+            if kind == "s":
+                q = stooq_quote(sym, hist)
+            elif kind == "fx":
+                q = fx_quote(sym, now.date())
+            else:
+                q = coingecko_quote(sym, "usd" if "$" in suffix else "eur")
             tiles.append(tile_html(label, q, dec, suffix, now.date()))
         except Exception as e:
             print("Kachel nicht verfügbar (%s): %s" % (label, e))
     print("Märkte: %d von %d Kacheln" % (len(tiles), len(MARKETS)))
+    if hist:
+        for sym in hist:
+            keep = sorted(hist[sym])[-10:]
+            hist[sym] = {d: hist[sym][d] for d in keep}
+        json.dump(hist, open("markets.json", "w", encoding="utf-8"))
     if not tiles:
         return ""
     return ('<div class="tiles" role="list" aria-label="Märkte im Überblick">%s</div>'
-            '<div class="tcap">Kurse zeitverzögert · Stand %s Uhr · Quellen: Yahoo Finance, CoinGecko</div>'
+            '<div class="tcap">Kurse zeitverzögert · Stand %s Uhr · Quellen: Stooq, EZB, CoinGecko</div>'
             % ("".join(tiles), now.strftime("%H:%M")))
 
 
