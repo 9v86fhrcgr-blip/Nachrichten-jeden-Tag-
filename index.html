@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Die 10 wichtigsten Nachrichten des Tages aus Politik und Wirtschaft, täglich aktualisiert.">
+<meta name="description" content="Die wichtigsten Nachrichten des Tages von Tagesschau, Süddeutsche, Welt, FAZ, Zeit und Handelsblatt, täglich aktualisiert.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://9v86fhrcgr-blip.github.io/Nachrichten-jeden-Tag-/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Top 10 – Die wichtigsten Nachrichten des Tages">
-<meta property="og:description" content="Politik und Wirtschaft kompakt: die 10 wichtigsten Meldungen des Tages.">
+<meta property="og:title" content="Nachrichten des Tages – Politik und Wirtschaft">
+<meta property="og:description" content="Die wichtigsten Meldungen von sechs Nachrichtenquellen kompakt an einem Ort.">
 <meta property="og:url" content="https://9v86fhrcgr-blip.github.io/Nachrichten-jeden-Tag-/">
-<title>Top 10 – Die wichtigsten Nachrichten des Tages</title>
+<title>Nachrichten des Tages – Politik und Wirtschaft</title>
 <style>
+
 :root{--bg:#f4f5fb;--card:#fff;--tx:#14142b;--mu:#62627a;--bd:#e3e4f1;--sh:0 6px 22px rgba(40,40,100,.10);box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e1a;--card:#1a1a2e;--tx:#f0f0fa;--mu:#a3a3bd;--bd:#2a2a44;--sh:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0e0e1a;--card:#1a1a2e;--tx:#f0f0fa;--mu:#a3a3bd;--bd:#2a2a44;--sh:0 6px 22px rgba(0,0,0,.4);color-scheme:dark}
@@ -28,8 +29,6 @@ main{max-width:960px;margin:-34px auto 0;padding:0 16px calc(40px + env(safe-are
 @media (min-width:700px){.grid{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1}}
 .c{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px 18px 16px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
 .c::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--g)}
-.c.pol{--g:linear-gradient(90deg,#5b2bff,#ff3d8b);--a:#6a3dff}
-.c.eco{--g:linear-gradient(90deg,#00b894,#00cec9);--a:#00957a}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .num{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--g);color:#fff;font-weight:800;font-size:18px}
 .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--a)}
@@ -42,27 +41,123 @@ main{max-width:960px;margin:-34px auto 0;padding:0 16px calc(40px + env(safe-are
 .hero p{font-size:17px}
 .hero .num{width:48px;height:48px;font-size:24px;border-radius:15px}
 footer{margin-top:22px;font-size:12px;line-height:1.5;color:var(--mu)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:8px}
+.bar button{border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;font-weight:650;padding:9px 15px;border-radius:999px;cursor:pointer;box-shadow:var(--sh)}
+.bar button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.bar input{flex:1 1 170px;min-width:0;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:15px;padding:10px 16px;border-radius:999px;box-shadow:var(--sh)}
+.c{cursor:pointer}
+.c.hide{display:none}
+.chev{margin-left:auto;color:var(--mu);transition:transform .2s}
+.c.open .chev{transform:rotate(180deg)}
+.c .tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c.open .tx{display:block;-webkit-line-clamp:unset;overflow:visible}
+.more{display:none}
+.c.open .more{display:flex;flex-direction:column;align-items:flex-start}
+.empty{padding:22px;text-align:center;color:var(--mu)}
+
+.c.s-ts{--g:linear-gradient(90deg,#1e63ff,#5b2bff);--a:#3b6dff}
+.c.s-sz{--g:linear-gradient(90deg,#ff3d5a,#ff8a3d);--a:#e0344f}
+.c.s-welt{--g:linear-gradient(90deg,#00a3ff,#00d1b2);--a:#0088cc}
+.c.s-faz{--g:linear-gradient(90deg,#444b66,#8a93b8);--a:#5a6388}
+.c.s-zeit{--g:linear-gradient(90deg,#a259ff,#ff5fa8);--a:#a049e8}
+.c.s-hb{--g:linear-gradient(90deg,#00b894,#00cec9);--a:#00957a}
+.tabs{flex-wrap:wrap}
 </style>
 </head>
 <body>
 <header class="hd"><div class="w">
-<h1>Top 10 des Tages</h1>
-<div class="date">Sonntag, 13. Dezember 2026 · Politik &amp; Wirtschaft</div>
+<h1>Nachrichten des Tages</h1>
+<div class="date">Sonntag, 13. Dezember 2026 · 5 Quellen</div>
 </div></header>
 <main>
-<div class="grid">
-<article class="c pol hero"><div class="top"><span class="num">1</span><span class="tag">Politik &amp; Welt</span></div><h2>Explosionen in serbischer Sprengstofffabrik: Staatstrauer und Spurensuche</h2><p>Elf Tote, fast 1.800 Verletzte, zerstörte Häuser und Autos: Die Explosionen in einer Sprengstofffabrik nahe Belgrad waren verheerend. Nun beginnen die Ermittlungen - und im Land gilt ab heute eine dreitägige…</p><a class="btn" href="https://www.tagesschau.de/ausland/europa/staatstrauer-nach-explosionen-serbien-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
-<article class="c pol"><div class="top"><span class="num">2</span><span class="tag">Politik &amp; Welt</span></div><h2>tagesschau 20:00 Uhr</h2><p>Mindestens elf Tote nach gewaltiger Explosion auf Gelände einer Sprengstofffabrik in Serbien, SPD-Präsidium und Vorstand nominieren Manuela Schwesig einstimmig als Teil einer Partei-Doppelspitze, Bundesweit…</p><a class="btn" href="https://www.tagesschau.de/tagesschau_20_uhr/video-1700294.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
-<article class="c pol"><div class="top"><span class="num">3</span><span class="tag">Politik &amp; Welt</span></div><h2>Verheerende Explosionsserie in einer Sprengstofffabrik in Serbien</h2><p>Verheerende Explosionsserie in einer Sprengstofffabrik in Serbien</p><a class="btn" href="https://www.tagesschau.de/tagesthemen/video-1700314.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
-<article class="c pol"><div class="top"><span class="num">4</span><span class="tag">Politik &amp; Welt</span></div><h2>Bei bundesweiten Kundgebungen setzen Zehntausende ein Zeichen gegen die AfD</h2><p>Bei bundesweiten Kundgebungen setzen Zehntausende ein Zeichen gegen die AfD</p><a class="btn" href="https://www.tagesschau.de/tagesthemen/video-1700316.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
-<article class="c pol"><div class="top"><span class="num">5</span><span class="tag">Politik &amp; Welt</span></div><h2>Was bringen Proteste gegen die AfD?, Hans Vorländer, Technische Universität Dresden</h2><p>Was bringen Proteste gegen die AfD?, Hans Vorländer, Technische Universität Dresden</p><a class="btn" href="https://www.tagesschau.de/video/video-1700122.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
-<article class="c pol"><div class="top"><span class="num">6</span><span class="tag">Politik &amp; Welt</span></div><h2>Moritz Rödle, ARD Berlin, zur Diskussion über die Besetzung der Doppelspitze bei der SPD</h2><p>Moritz Rödle, ARD Berlin, zur Diskussion über die Besetzung der Doppelspitze bei der SPD</p><a class="btn" href="https://www.tagesschau.de/tagesthemen/video-1700318.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
-<article class="c eco"><div class="top"><span class="num">7</span><span class="tag">Wirtschaft</span></div><h2>Was sich mit dem Fahrplanwechsel für Bahnreisende ändert</h2><p>Weniger umsteigen und mehr Verbindungen ins Ausland: Mit dem heutigen Fahrplanwechsel verspricht die Bahn einige Verbesserungen. Doch es stehen auch zahlreiche Bauarbeiten an - mit Sperrungen und Umleitungen.</p><a class="btn" href="https://www.tagesschau.de/wirtschaft/verbraucher/bahn-db-fahrplanwechsel-reisen-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
-<article class="c eco"><div class="top"><span class="num">8</span><span class="tag">Wirtschaft</span></div><h2>Wirkung der Stromsteuersenkung könnte verpuffen</h2><p>Die Stromsteuersenkung soll Verbraucher entlasten. Experten bezweifeln, dass das dauerhaft wirkt. Denn Versorgungssicherheit hat ihren Preis. Was ist mit kostengünstigen Alternativen? Von Jörg Hommer.</p><a class="btn" href="https://www.tagesschau.de/wirtschaft/energie/stromsteuersenkung-teuer-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
-<article class="c eco"><div class="top"><span class="num">9</span><span class="tag">Wirtschaft</span></div><h2>Viele Zugfahrten zwischen Hamburg und Berlin weiter unpünktlich</h2><p>Trotz Generalsanierung der Bahnstrecke zwischen Hamburg und Berlin kommt es weiter zu vielen Verspätungen. Noch immer ist fast jeder zweite Zug zwischen Hanse- und Hauptstadt unpünktlich. Allerdings ist das schon eine…</p><a class="btn" href="https://www.tagesschau.de/wirtschaft/unternehmen/bahn-puenktlichkeit-hamburg-berlin-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
-<article class="c eco"><div class="top"><span class="num">10</span><span class="tag">Wirtschaft</span></div><h2>Retouren werden zu &quot;Mystery Boxes&quot;</h2><p>Ein Smartphone, Parfum - oder Ramsch? Retouren-Automaten mit sogenannten Mystery Boxes versprechen Überraschungen zum kleinen Preis. Das Geschäft mit den geheimnisvollen Paketen boomt. Von Anke Heinhaus.</p><a class="btn" href="https://www.tagesschau.de/wirtschaft/verbraucher/retouren-mystery-boxes-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: tagesschau.de</div></article>
+<div class="bar">
+<div class="tabs">
+<button class="on" data-f="all">Alle</button>
+<button data-f="ts">Tagesschau</button>
+<button data-f="sz">Süddeutsche</button>
+<button data-f="welt">Welt</button>
+<button data-f="zeit">Zeit</button>
+<button data-f="hb">Handelsblatt</button>
 </div>
-<footer>Automatisch aktualisiert am Sonntag, 13. Dezember 2026. Schlagzeilen stammen aus den RSS-Feeds von tagesschau.de und gehören den jeweiligen Rechteinhabern. Mit „KI-Zusammenfassung“ markierte Texte werden automatisch von einer KI erstellt und können Fehler enthalten. Über „Weiterlesen“ gelangst du zum Originalartikel.</footer>
+<input type="search" id="q" placeholder="Suchen …" aria-label="Meldungen durchsuchen">
+<button id="all">Alle aufklappen</button>
+</div>
+<div class="grid">
+<article class="c s-ts" data-cat="ts"><div class="top"><span class="num">1</span><span class="tag">Tagesschau</span><span class="chev" aria-hidden="true">▾</span></div><h2>G20-Gipfel: Viele Schwerpunkte - aber der Ukraine-Krieg fehlt offiziell</h2><p class="tx">Der Kanzler reist heute zum G20-Gipfel in Miami. Wachstum, Energiesicherheit und Deregulierung sind aus US-Sicht die Themen. Der Ukraine-Krieg fehlt zumindest auf der offiziellen Themenliste - noch? Von Tim Aßmann.</p><div class="more"><a class="btn" href="https://www.tagesschau.de/ausland/amerika/g20-deutsche-erwartungen-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Tagesschau</div></div></article>
+<article class="c s-sz" data-cat="sz"><div class="top"><span class="num">1</span><span class="tag">Süddeutsche</span><span class="chev" aria-hidden="true">▾</span></div><h2>Köln-Keeper Ron-Robert Zieler: Die Krönung einer Krönung</h2><p class="tx">Beim 1. FC Köln hatten sie fast ein wenig vergessen, dass mit Torwart Zieler ein echter Weltmeister im Kader steht. Doch dann liefert der Torwart beim 4:1 gegen Leipzig eine Solo-Show ab – und wird emotional.</p><div class="more"><a class="btn" href="https://www.sueddeutsche.de/sport/bundesliga-fussball-fc-koeln-li.3595379" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Süddeutsche</div></div></article>
+<article class="c s-welt" data-cat="welt"><div class="top"><span class="num">1</span><span class="tag">Welt</span><span class="chev" aria-hidden="true">▾</span></div><h2>„Industrie, Forschung und Dienstleistungssektor ohne ausländische Fachkräfte nicht arbeitsfähig“</h2><p class="tx">US-Vizepräsident Vance erklärt vor dem G-20-Gipfel die Ära des „Globalismus“ für beendet. Das löst in Deutschland nicht nur Widerspruch aus.</p><div class="more"><a class="btn" href="https://www.welt.de/politik/deutschland/plus6b1e5ecff3313e1952cca25b/streit-mit-den-usa-industrie-forschung-und-dienstleistungssektor-ohne-auslaendische-fachkraefte-nicht-arbeitsfaehig.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Welt</div></div></article>
+<article class="c s-zeit" data-cat="zeit"><div class="top"><span class="num">1</span><span class="tag">Zeit</span><span class="chev" aria-hidden="true">▾</span></div><h2>Süßungsmittel: Ist Süßstoff besser als Zucker?</h2><p class="tx">Aspartam, Sucralose, Erythrit: Süßungsmittel versprechen süßen Geschmack ohne Zucker. Doch die Frage ist, ob sie beim Zuckersparen helfen – oder womöglich krank machen.</p><div class="more"><a class="btn" href="https://www.zeit.de/wissenschaft/2026-12/suessungsmittel-zucker-suessstoff-gesundheit-wissen-podcast" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Zeit</div></div></article>
+<article class="c s-hb" data-cat="hb"><div class="top"><span class="num">1</span><span class="tag">Handelsblatt</span><span class="chev" aria-hidden="true">▾</span></div><h2>Führungspositionen: Headhunter bei Familienunternehmen: „Wer nach Homeoffice fragt, ist sofort raus“</h2><p class="tx">Ralf Kreutzberg besetzt Spitzenposten in Familienunternehmen. Zugleich führt er die eigene Autohausgruppe. Im Interview erklärt er, wann er Kandidaten aussortiert und was ein Porsche verrät.</p><div class="more"><a class="btn" href="https://www.handelsblatt.com/unternehmen/mittelstand/familienunternehmer/headhunter-wer-nach-homeoffice-fragt-ist-sofort-raus/100272363.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Handelsblatt</div></div></article>
+<article class="c s-ts" data-cat="ts"><div class="top"><span class="num">2</span><span class="tag">Tagesschau</span><span class="chev" aria-hidden="true">▾</span></div><h2>Putin soll laut Trump virtuell am G20-Gipfel in Florida teilnehmen</h2><p class="tx">Zum G20-Gipfel in Florida in der kommenden Woche hat der US-Präsident auch Kremlchef Putin eingeladen. Der russische Präsident wird nicht persönlich dabei sein - wohl aber virtuell, wie Trump nun bekannt gab.</p><div class="more"><a class="btn" href="https://www.tagesschau.de/ausland/amerika/trump-putin-virtuelle-teilnahme-g20-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Tagesschau</div></div></article>
+<article class="c s-sz" data-cat="sz"><div class="top"><span class="num">2</span><span class="tag">Süddeutsche</span><span class="chev" aria-hidden="true">▾</span></div><h2>Suche nach neuer Führung: SPD-Vorsitz: Um Manuela Schwesig ist alles im Fluss</h2><p class="tx">Die Ministerpräsidentin von Mecklenburg-Vorpommern, Manuela Schwesig, ist für die Parteispitze gesetzt und würde gern ein Tandem mit Hubertus Heil bilden. Doch dagegen gibt es Widerstand – nun diskutiert die SPD ganz…</p><div class="more"><a class="btn" href="https://www.sueddeutsche.de/politik/schwesig-heil-spd-jung-lauterbach-parteitag-bovenschulte-vorsitz-doppelspitze-li.3594843" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Süddeutsche</div></div></article>
+<article class="c s-welt" data-cat="welt"><div class="top"><span class="num">2</span><span class="tag">Welt</span><span class="chev" aria-hidden="true">▾</span></div><h2>Wenn ein Kunstexperte Wasser in den Wein gießt</h2><p class="tx">Wer hat die Bilder wirklich gemalt? Zweifel an den alten Meistern beleben die Kunstgeschichte. Jetzt stehen gleich zwei Gemälde von Vermeer zur Debatte.</p><div class="more"><a class="btn" href="https://www.welt.de/kultur/article6b1a75daa269d01651fa5803/von-vermeer-oder-nicht-von-vermeer-wenn-ein-kunstexperte-wasser-in-den-wein-giesst.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Welt</div></div></article>
+<article class="c s-zeit" data-cat="zeit"><div class="top"><span class="num">2</span><span class="tag">Zeit</span><span class="chev" aria-hidden="true">▾</span></div><h2>Muffuletta-Sandwich: Die Sizilianer von New Orleans</h2><p class="tx">Italienische Feinkost, made in USA: Das Sandwich Muffuletta wurde 1906 in New Orleans erfunden. Diese vegane Variante holt das Rezept in die Gegenwart.</p><div class="more"><a class="btn" href="https://www.zeit.de/zeit-magazin/wochenmarkt/2026-12/muffuletta-aubergine-rezept-diana-scholl-sonntagsessen" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Zeit</div></div></article>
+<article class="c s-hb" data-cat="hb"><div class="top"><span class="num">2</span><span class="tag">Handelsblatt</span><span class="chev" aria-hidden="true">▾</span></div><h2>Geldanlage: KI-Agent oder Vermögensverwaltung: Wo Ihr Geld besser aufgehoben ist</h2><p class="tx">Das Handelsblatt hat einen Agenten programmiert, der investiert. Seit einem Monat konkurriert er mit einer Vermögensverwaltung. Wer legt das Geld besser an?</p><div class="more"><a class="btn" href="https://www.handelsblatt.com/finanzen/anlagestrategie/geldanlage-ki-agent-gegen-vermoegensverwaltung-wer-macht-sie-reicher/100272647.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Handelsblatt</div></div></article>
+<article class="c s-ts" data-cat="ts"><div class="top"><span class="num">3</span><span class="tag">Tagesschau</span><span class="chev" aria-hidden="true">▾</span></div><h2>Livestream: Die Nachrichten auf tagesschau24</h2><p class="tx">Aktuelle Meldungen, vertiefende Analysen und Interviews: Verfolgen Sie das Programm des ARD-Nachrichtenkanals tagesschau24 hier.</p><div class="more"><a class="btn" href="https://www.tagesschau.de/multimedia/livestreams/livestream-ts24-104.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Tagesschau</div></div></article>
+<article class="c s-sz" data-cat="sz"><div class="top"><span class="num">3</span><span class="tag">Süddeutsche</span><span class="chev" aria-hidden="true">▾</span></div><h2>Tabellenführer der Bundesliga: Dortmund schafft unumstößliche Fakten</h2><p class="tx">Berauschende erste Hälfte, dann unerklärlicher Einbruch: Beim 4:2 gegen Augsburg entdeckt der BVB seine Qualitäten bei Standards – es zeigt sich aber auch, welche Belastungen das Team plagen.</p><div class="more"><a class="btn" href="https://www.sueddeutsche.de/sport/bundesliga-bvb-tabellenfuehrer-fc-augsburg-li.3595388" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Süddeutsche</div></div></article>
+<article class="c s-welt" data-cat="welt"><div class="top"><span class="num">3</span><span class="tag">Welt</span><span class="chev" aria-hidden="true">▾</span></div><h2>Merz wettert gegen die Klimalobby – doch die mächtigsten Vertreter kommen aus seiner Partei</h2><p class="tx">Der Kanzler beklagt einen „brutalen Lobbydruck“ bei der EEG-Reform. Doch dass die Verbesserungsvorschläge der Wirtschaftsministerin stark abgeschwächt wurden, liegt vor allem am Gegenwind aus der Union.</p><div class="more"><a class="btn" href="https://www.welt.de/wirtschaft/plus6b1d252f321dc399f160e71e/merz-wettert-gegen-klimalobby-doch-die-maechtigsten-vertreter-sitzen-in-der-cdu.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Welt</div></div></article>
+<article class="c s-zeit" data-cat="zeit"><div class="top"><span class="num">3</span><span class="tag">Zeit</span><span class="chev" aria-hidden="true">▾</span></div><h2>Wetter: Weiße Winterlandschaft in Berlin und Brandenburg</h2><div class="more"><a class="btn" href="https://www.zeit.de/news/2026-12/13/weisse-winterlandschaft-in-berlin-und-brandenburg" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Zeit</div></div></article>
+<article class="c s-hb" data-cat="hb"><div class="top"><span class="num">3</span><span class="tag">Handelsblatt</span><span class="chev" aria-hidden="true">▾</span></div><h2>G20: US-Vizepräsident Vance mit deutlichen Worten vor G20-Gipfel: „Die Ära des Globalismus ist vorbei“</h2><p class="tx">Vor dem Beginn des G20-Gipfels in Florida verlangt J.D. Vance, mehr Industrieproduktion zurück in die USA zu holen. Bei dem Treffen dürfte es eine klare „America-first-Agenda“ geben.</p><div class="more"><a class="btn" href="https://www.handelsblatt.com/politik/international/g20-us-vizepraesident-vance-die-aera-des-globalismus-ist-vorbei/100277377.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Handelsblatt</div></div></article>
+<article class="c s-ts" data-cat="ts"><div class="top"><span class="num">4</span><span class="tag">Tagesschau</span><span class="chev" aria-hidden="true">▾</span></div><h2>Sammelklagen als Geschäftsmodell: Wenn Mandate zur Ware werden</h2><p class="tx">Sammelklagen versprechen Verbrauchern Recht ohne Kostenrisiko. Doch im Diesel-Skandal warten einige Kläger und Prozessfinanzierer noch immer auf ihr Geld. Experten sehen ein Modell mit Schwächen. Von E. Verheyen.</p><div class="more"><a class="btn" href="https://www.tagesschau.de/wirtschaft/verbraucher/sammelklagen-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Tagesschau</div></div></article>
+<article class="c s-sz" data-cat="sz"><div class="top"><span class="num">4</span><span class="tag">Süddeutsche</span><span class="chev" aria-hidden="true">▾</span></div><h2>Aktuelles Lexikon: Was ist eine Doppelspitze?</h2><p class="tx">Es gibt sie bei Bergen, in der Wirtschaft und der Politik, etwa in der SPD. Manche sehen sie skeptisch. Dabei ist sie doch eigentlich die älteste Führungsform der Welt.</p><div class="more"><a class="btn" href="https://www.sueddeutsche.de/meinung/doppelspitze-spd-deutsche-bank-fuehrung-politik-aktuelles-lexikon-li.3595247" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Süddeutsche</div></div></article>
+<article class="c s-welt" data-cat="welt"><div class="top"><span class="num">4</span><span class="tag">Welt</span><span class="chev" aria-hidden="true">▾</span></div><h2>Bund will klimafreundliche Industrie mit bis zu fünf Milliarden Euro fördern</h2><p class="tx">Das Bundeswirtschaftsministerium will laut einem Bericht 13 von 21 eingereichten Industrieprojekten zur Umstellung auf klimafreundliche Produktionsverfahren fördern. Mehr als ein Drittel der erfolgreichen Vorhaben sei…</p><div class="more"><a class="btn" href="https://www.welt.de/wirtschaft/article6b1e9720474072c725050ccb/klimaschutzvertraege-bund-will-klimafreundliche-industrie-mit-bis-zu-fuenf-milliarden-euro-foerdern.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Welt</div></div></article>
+<article class="c s-zeit" data-cat="zeit"><div class="top"><span class="num">4</span><span class="tag">Zeit</span><span class="chev" aria-hidden="true">▾</span></div><h2>Präsidentschaftswahl in Frankreich: Frankreichs Grüne unterstützen Mélenchon bei Präsidentenwahl</h2><p class="tx">Mit 67 Prozent haben Frankreichs Grüne für ein Bündnis mit Jean-Luc Mélenchon gestimmt. Parteichefin Marine Tondelier zieht ihre eigene Kandidatur zurück.</p><div class="more"><a class="btn" href="https://www.zeit.de/politik/ausland/2026-12/praesidentschaftswahl-frankreich-jean-luc-melenchon-gruene-marine-tondelier-gxe" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Zeit</div></div></article>
+<article class="c s-hb" data-cat="hb"><div class="top"><span class="num">4</span><span class="tag">Handelsblatt</span><span class="chev" aria-hidden="true">▾</span></div><h2>Serbien: Serbien: 1800 Verletzte und 13 Tote bei Explosion in Munitionsfabrik</h2><p class="tx">Die Detonationen waren bis nach Belgrad zu hören, in der Nähe des Betriebs stürzten Häuser ein. Am Sonntag tagt der Sicherheitsrat zum Vorfall. Serbien hat eine Staatstrauer ausgerufen.</p><div class="more"><a class="btn" href="https://www.handelsblatt.com/politik/international/serbien-1800-verletzte-und-13-tote-bei-explosion-in-munitionsfabrik/100277264.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Handelsblatt</div></div></article>
+<article class="c s-ts" data-cat="ts"><div class="top"><span class="num">5</span><span class="tag">Tagesschau</span><span class="chev" aria-hidden="true">▾</span></div><h2>Heizen für viele Haushalte deutlich teurer als 2025</h2><p class="tx">Heizen ist in diesem Herbst deutlich teurer als vor einem Jahr: Besonders Haushalte mit Ölheizung müssen laut einer Verbraucheranalyse mehr bezahlen. Wärmepumpenbesitzer zahlen dagegen weniger.</p><div class="more"><a class="btn" href="https://www.tagesschau.de/wirtschaft/verbraucher/heizen-haushalte-teurer-100.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Tagesschau</div></div></article>
+<article class="c s-sz" data-cat="sz"><div class="top"><span class="num">5</span><span class="tag">Süddeutsche</span><span class="chev" aria-hidden="true">▾</span></div><h2>Sozialdemokratie: Mit diesem Hickhack gewinnt die SPD ihre Glaubwürdigkeit nicht zurück</h2><p class="tx">Manuela Schwesig wollte die perfekt inszenierte Kandidatur durchziehen, doch schon herrscht wieder Chaos. Am Ende könnte die neue Parteispitze so beschädigt sein wie die alte. Und das ist nicht nur für sie schlecht.</p><div class="more"><a class="btn" href="https://www.sueddeutsche.de/meinung/kommentar-spd-manuela-schwesig-parteivorsitz-kandidatur-li.3594966" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Süddeutsche</div></div></article>
+<article class="c s-welt" data-cat="welt"><div class="top"><span class="num">5</span><span class="tag">Welt</span><span class="chev" aria-hidden="true">▾</span></div><h2>„AfD hat sich in Sachsen-Anhalt an die Macht gegaunert“ – Grünen-Politiker kritisiert Siegmund-Wahl</h2><p class="tx">Grünen-Politiker Konstantin von Notz wirft der AfD vor, sich in Sachsen-Anhalt durch undurchsichtige Absprachen die Macht gesichert zu haben. Es habe „Hinterzimmerabsprachen“ gegeben, behauptet er.</p><div class="more"><a class="btn" href="https://www.welt.de/politik/deutschland/article6b1e9147d86eb1fbaaa18ef6/konstantin-von-notz-afd-hat-sich-in-sachsen-anhalt-an-die-macht-gegaunert-gruenen-politiker-kritisiert-siegmund-wahl.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Welt</div></div></article>
+<article class="c s-zeit" data-cat="zeit"><div class="top"><span class="num">5</span><span class="tag">Zeit</span><span class="chev" aria-hidden="true">▾</span></div><h2>Brände: Mann stirbt bei Wohnungsbrand</h2><div class="more"><a class="btn" href="https://www.zeit.de/news/2026-12/13/mann-stirbt-bei-wohnungsbrand" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Zeit</div></div></article>
+<article class="c s-hb" data-cat="hb"><div class="top"><span class="num">5</span><span class="tag">Handelsblatt</span><span class="chev" aria-hidden="true">▾</span></div><h2>+++ Bundespolitik +++: Wachsender Zuspruch für Burkhard Jung als neuen SPD‑Parteichef</h2><p class="tx">Tausende demonstrieren deutschlandweit gegen die AfD +++ Baerbock spricht von finanzieller Unterstützung der AfD durch Russland +++ Der Newsblog.</p><div class="more"><a class="btn" href="https://www.handelsblatt.com/politik/deutschland/bundespolitik-wachsender-zuspruch-fuer-burkhard-jung-als-neuen-spdparteichef/100137034.html" rel="noopener">Weiterlesen →</a><div class="src">Quelle: Handelsblatt</div></div></article>
+</div>
+<div id="empty" class="empty" style="display:none">Keine passenden Meldungen gefunden.</div>
+<footer>Automatisch aktualisiert am Sonntag, 13. Dezember 2026. Schlagzeilen und Kurztexte stammen aus den RSS-Feeds der genannten Sender und gehören den jeweiligen Rechteinhabern. Mit „KI-Zusammenfassung“ markierte Texte werden automatisch von einer KI erstellt und können Fehler enthalten. Über „Weiterlesen“ gelangst du zum Originalartikel, einige Artikel sind kostenpflichtig.</footer>
 </main>
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll(".c"));
+var q=document.getElementById("q"),all=document.getElementById("all"),empty=document.getElementById("empty");
+var tabs=[].slice.call(document.querySelectorAll(".tabs button")),cat="all";
+function sync(){
+  var vis=cards.filter(function(c){return !c.classList.contains("hide")});
+  var allOpen=vis.length>0&&vis.every(function(c){return c.classList.contains("open")});
+  all.textContent=allOpen?"Alle zuklappen":"Alle aufklappen";
+  cards.forEach(function(c){c.setAttribute("aria-expanded",c.classList.contains("open")?"true":"false")});
+}
+function apply(){
+  var t=q.value.trim().toLowerCase(),n=0;
+  cards.forEach(function(c){
+    var ok=(cat==="all"||c.getAttribute("data-cat")===cat)&&(!t||c.textContent.toLowerCase().indexOf(t)>-1);
+    c.classList.toggle("hide",!ok);
+    if(ok)n++;
+  });
+  empty.style.display=n?"none":"block";
+  sync();
+}
+tabs.forEach(function(b){b.addEventListener("click",function(){
+  cat=b.getAttribute("data-f");
+  tabs.forEach(function(x){x.classList.toggle("on",x===b)});
+  apply();
+})});
+q.addEventListener("input",apply);
+all.addEventListener("click",function(){
+  var vis=cards.filter(function(c){return !c.classList.contains("hide")});
+  var allOpen=vis.every(function(c){return c.classList.contains("open")});
+  vis.forEach(function(c){c.classList.toggle("open",!allOpen)});
+  sync();
+});
+cards.forEach(function(c){
+  c.setAttribute("tabindex","0");
+  c.addEventListener("click",function(e){
+    if(e.target.closest("a"))return;
+    c.classList.toggle("open");sync();
+  });
+  c.addEventListener("keydown",function(e){
+    if((e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();c.classList.toggle("open");sync();}
+  });
+});
+sync();
+})();
+</script>
 </body>
 </html>
