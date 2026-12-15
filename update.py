@@ -395,11 +395,10 @@ def add_summaries(items):
 
 
 MARKETS = [
-    ("DAX", "s", "^dax", 0, ""),
-    ("S&P 500", "s", "^spx", 0, ""),
+    ("DAX", "e", "GDAXI.INDX", 0, ""),
+    ("S&P 500", "e", "GSPC.INDX", 0, ""),
     ("EUR/USD", "fx", "USD", 4, ""),
     ("Gold", "cg", "pax-gold", 0, " $"),
-    ("Brent-Öl", "s", "cb.f", 2, " $"),
     ("Bitcoin", "cg", "bitcoin", 0, " €"),
 ]
 
@@ -410,23 +409,23 @@ def num(n, dec, suffix=""):
     return t + suffix
 
 
-def stooq_quote(sym, hist):
-    url = "https://stooq.com/q/l/?s=%s&f=sd2t2ohlc&h&e=csv" % urllib.parse.quote(sym)
-    rows = list(csv.reader(fetch(url).decode("utf-8", "ignore").strip().splitlines()))
+def eodhd_quote(sym, today):
+    key = os.environ.get("EODHD_API_KEY", "").strip()
+    if not key:
+        raise ValueError("kein EODHD_API_KEY hinterlegt")
+    start = (today - timedelta(days=14)).isoformat()
+    url = "https://eodhd.com/api/eod/%s?api_token=%s&fmt=json&period=d&from=%s" % (sym, key, start)
+    data = json.loads(fetch(url))
+    if not isinstance(data, list):
+        raise ValueError("unerwartete Antwort von EODHD: " + str(data)[:120])
+    rows = [r for r in data if r.get("close") is not None]
     if len(rows) < 2:
-        raise ValueError("keine Daten")
-    r = dict(zip(rows[0], rows[1]))
-    close = float(r["Close"])
-    day = date.fromisoformat(r["Date"])
-    past = hist.setdefault(sym, {})
-    older = [d for d in past if d < day.isoformat()]
-    prev = past[max(older)] if older else None
-    past[day.isoformat()] = close
-    try:
-        opn = float(r["Open"])
-    except (KeyError, ValueError):
-        opn = None
-    return {"price": close, "prev": prev, "open": opn, "day": day}
+        raise ValueError("zu wenig Daten")
+    last, before = rows[-1], rows[-2]
+    opn = last.get("open")
+    return {"price": float(last["close"]), "prev": float(before["close"]),
+            "open": float(opn) if opn is not None else None,
+            "day": date.fromisoformat(last["date"])}
 
 
 def fx_quote(cur, today):
@@ -457,7 +456,7 @@ def tile_html(label, q, dec, suffix, today):
         cls, arrow = ("up", "▲") if ch >= 0 else ("dn", "▼")
         change = '<div class="tc %s">%s %s %%</div>' % (cls, arrow, num(abs(ch), 2))
     else:
-        change = '<div class="tc dn">Änderung ab morgen</div>'
+        change = '<div class="tc dn">Änderung folgt</div>'
     if q.get("sub"):
         sub = q["sub"]
     elif q["day"] == today and q["open"]:
@@ -471,15 +470,11 @@ def tile_html(label, q, dec, suffix, today):
 
 
 def market_tiles(now):
-    try:
-        hist = json.load(open("markets.json", encoding="utf-8"))
-    except Exception:
-        hist = {}
     tiles = []
     for label, kind, sym, dec, suffix in MARKETS:
         try:
-            if kind == "s":
-                q = stooq_quote(sym, hist)
+            if kind == "e":
+                q = eodhd_quote(sym, now.date())
             elif kind == "fx":
                 q = fx_quote(sym, now.date())
             else:
@@ -488,15 +483,10 @@ def market_tiles(now):
         except Exception as e:
             print("Kachel nicht verfügbar (%s): %s" % (label, e))
     print("Märkte: %d von %d Kacheln" % (len(tiles), len(MARKETS)))
-    if hist:
-        for sym in hist:
-            keep = sorted(hist[sym])[-10:]
-            hist[sym] = {d: hist[sym][d] for d in keep}
-        json.dump(hist, open("markets.json", "w", encoding="utf-8"))
     if not tiles:
         return ""
     return ('<div class="tiles" role="list" aria-label="Märkte im Überblick">%s</div>'
-            '<div class="tcap">Kurse zeitverzögert · Stand %s Uhr · Quellen: Stooq, EZB, CoinGecko</div>'
+            '<div class="tcap">Börsenkurse jeweils Vortagsschluss · Stand %s Uhr · Quellen: EODHD, EZB, CoinGecko</div>'
             % ("".join(tiles), now.strftime("%H:%M")))
 
 
@@ -527,30 +517,34 @@ def render(items, date_str, tiles_html=""):
 
 def main():
     now = datetime.now(ZoneInfo("Europe/Berlin"))
+    today = now.strftime("%Y-%m-%d")
     date_str = "%s, %d. %s %d" % (TAGE[now.weekday()], now.day, MONATE[now.month - 1], now.year)
     mode = "markets" if os.environ.get("MODE") == "markets" else "news"
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
-        if now.hour == 7:
-            mode = "news"
-        elif now.hour == 9:
-            mode = "markets"
+    stored_date, items = None, None
+    try:
+        data = json.load(open("news.json", encoding="utf-8"))
+        if isinstance(data, dict):
+            stored_date, items = data.get("date"), data.get("items")
         else:
-            print("Weder 7 noch 9 Uhr in Deutschland, Lauf wird übersprungen.")
+            items = data
+    except Exception:
+        pass
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        if now.hour < 7:
+            print("Vor 7 Uhr in Deutschland, Lauf wird übersprungen.")
             return
-    items = None
-    if mode == "markets":
-        try:
-            items = json.load(open("news.json", encoding="utf-8"))
-        except Exception as e:
-            print("news.json fehlt, es werden die Nachrichten neu geholt:", e)
-            mode = "news"
+        mode = "markets" if (items and stored_date == today) else "news"
+    if mode == "markets" and not items:
+        print("Keine gespeicherten Nachrichten, sie werden neu geholt.")
+        mode = "news"
     if mode == "news":
         items = interleave(collect())
         if len(items) < 5:
             print("Zu wenige Meldungen, Seite bleibt unverändert.")
             sys.exit(1)
         add_summaries(items)
-        json.dump(items, open("news.json", "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump({"date": today, "items": items}, open("news.json", "w", encoding="utf-8"),
+                  ensure_ascii=False)
     tiles = market_tiles(now)
     open("index.html", "w", encoding="utf-8").write(render(items, date_str, tiles))
     open("sitemap.xml", "w", encoding="utf-8").write(
@@ -558,7 +552,7 @@ def main():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         "  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n"
         "    <changefreq>daily</changefreq>\n  </url>\n</urlset>\n"
-        % (BASE, now.strftime("%Y-%m-%d"))
+        % (BASE, today)
     )
     print("Fertig (%s):" % mode, len(items), "Meldungen")
 
