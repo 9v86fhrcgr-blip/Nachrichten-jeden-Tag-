@@ -470,9 +470,19 @@ def tile_html(label, q, dec, suffix, today):
 
 
 def market_tiles(now):
+    today_s = now.strftime("%Y-%m-%d")
+    try:
+        cache = json.load(open("markets.json", encoding="utf-8"))
+    except Exception:
+        cache = {}
+    if cache.get("date") != today_s:
+        cache = {"date": today_s, "tiles": {}}
     tiles = []
     for label, kind, sym, dec, suffix in MARKETS:
         try:
+            if kind == "e" and label in cache["tiles"]:
+                tiles.append(cache["tiles"][label])
+                continue
             if kind == "e":
                 q = eodhd_quote(sym, now.date())
             elif kind == "fx":
@@ -480,8 +490,11 @@ def market_tiles(now):
             else:
                 q = coingecko_quote(sym, "usd" if "$" in suffix else "eur")
             tiles.append(tile_html(label, q, dec, suffix, now.date()))
+            if kind == "e":
+                cache["tiles"][label] = tiles[-1]
         except Exception as e:
             print("Kachel nicht verfügbar (%s): %s" % (label, e))
+    json.dump(cache, open("markets.json", "w", encoding="utf-8"), ensure_ascii=False)
     print("Märkte: %d von %d Kacheln" % (len(tiles), len(MARKETS)))
     if not tiles:
         return ""
@@ -520,6 +533,7 @@ def main():
     today = now.strftime("%Y-%m-%d")
     date_str = "%s, %d. %s %d" % (TAGE[now.weekday()], now.day, MONATE[now.month - 1], now.year)
     mode = "markets" if os.environ.get("MODE") == "markets" else "news"
+    print("Auslöser: %s · Berliner Zeit: %s Uhr" % (os.environ.get("GITHUB_EVENT_NAME", "lokal"), now.strftime("%H:%M")))
     stored_date, items = None, None
     try:
         data = json.load(open("news.json", encoding="utf-8"))
